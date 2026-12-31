@@ -1,13 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Happy New Year 2027!</title>
 
-<!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -21,6 +18,7 @@
 
 body {
     min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -28,36 +26,23 @@ body {
     overflow-x: hidden;
     font-family: 'Nunito Sans', sans-serif;
     color: white;
-
     background:
-        radial-gradient(
-            ellipse at 50% 100%,
-            #74418f 0%,
-            transparent 48%
-        ),
-        linear-gradient(
-            145deg,
-            #2858A0 0%,
-            #292D73 55%,
-            #211B50 100%
-        );
+        radial-gradient(ellipse at 50% 100%, #74418f 0%, transparent 48%),
+        linear-gradient(145deg, #2858A0 0%, #292D73 55%, #211B50 100%);
 }
 
-/* Background stars */
-
+/* Subtle background stars */
 .stars {
     position: fixed;
     inset: 0;
     z-index: 0;
     pointer-events: none;
-
     background-image:
         radial-gradient(2px 2px at 20% 30%, white, transparent),
         radial-gradient(2px 2px at 70% 20%, white, transparent),
         radial-gradient(2px 2px at 40% 80%, white, transparent),
         radial-gradient(2px 2px at 85% 70%, white, transparent),
         radial-gradient(2px 2px at 15% 75%, white, transparent);
-
     background-size: 250px 250px;
     opacity: 0.35;
     animation: twinkle 4s infinite alternate;
@@ -69,18 +54,17 @@ body {
 }
 
 /* Fireworks canvas */
-
 #fireworks {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
-    z-index: 1;
+    z-index: 3;
+    display: block;
     pointer-events: none;
 }
 
 /* Main greeting */
-
 .card {
     position: relative;
     z-index: 2;
@@ -91,14 +75,8 @@ body {
 }
 
 @keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .intro {
@@ -109,8 +87,6 @@ body {
     letter-spacing: 0.5px;
 }
 
-/* Personalized recipient */
-
 .recipient {
     display: none;
     font-family: 'Nunito Sans', sans-serif;
@@ -120,30 +96,18 @@ body {
     margin-bottom: 12px;
 }
 
-/* Main heading */
-
 h1 {
     font-family: 'Fredoka', sans-serif;
     font-size: clamp(38px, 8vw, 68px);
     font-weight: 600;
     line-height: 1.15;
     letter-spacing: -1px;
-
-    background: linear-gradient(
-        90deg,
-        #FFD34F,
-        #FFAD86,
-        #EF83C4
-    );
-
+    background: linear-gradient(90deg, #FFD34F, #FFAD86, #EF83C4);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-
     margin-bottom: 12px;
 }
-
-/* Year */
 
 .year {
     font-family: 'Fredoka', sans-serif;
@@ -160,8 +124,6 @@ h1 {
     text-shadow: 0 0 18px rgba(255, 211, 79, 0.4);
 }
 
-/* Greeting message */
-
 .message {
     font-family: 'Nunito Sans', sans-serif;
     font-size: 17px;
@@ -171,8 +133,6 @@ h1 {
     max-width: 480px;
     margin: 0 auto 30px;
 }
-
-/* Family signature */
 
 .signature {
     font-family: 'Fredoka', sans-serif;
@@ -187,8 +147,6 @@ h1 {
     font-weight: 600;
 }
 
-/* Footer */
-
 .footer {
     font-size: 12px;
     color: #D0CBE8;
@@ -196,144 +154,36 @@ h1 {
     letter-spacing: 0.3px;
 }
 
-/* Floating decorative elements */
-
-.decoration {
-    position: fixed;
-    z-index: 2;
-    font-size: 28px;
-    pointer-events: none;
-    animation: float 5s infinite ease-in-out;
-    opacity: 0.8;
-}
-
-.d1 {
-    top: 12%;
-    left: 10%;
-}
-
-.d2 {
-    top: 15%;
-    right: 10%;
-    animation-delay: 1s;
-}
-
-.d3 {
-    bottom: 12%;
-    left: 12%;
-    animation-delay: 2s;
-}
-
-.d4 {
-    bottom: 15%;
-    right: 12%;
-    animation-delay: 3s;
-}
-
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0) rotate(0);
-    }
-    50% {
-        transform: translateY(-20px) rotate(12deg);
-    }
-}
-
-/* Mobile responsive */
-
 @media (max-width: 600px) {
-
-    .card {
-        padding: 40px 15px;
-    }
-
-    .intro {
-        font-size: 15px;
-    }
-
-    .message {
-        font-size: 15px;
-        line-height: 1.8;
-    }
-
-    .signature {
-        font-size: 15px;
-    }
-
-    .signature strong {
-        font-size: 18px;
-    }
-
-    .decoration {
-        font-size: 20px;
-    }
-
-    .d1 {
-        top: 5%;
-        left: 5%;
-    }
-
-    .d2 {
-        top: 6%;
-        right: 5%;
-    }
-
-    .d3 {
-        bottom: 5%;
-        left: 5%;
-    }
-
-    .d4 {
-        bottom: 5%;
-        right: 5%;
-    }
+    .card { padding: 40px 15px; }
+    .intro { font-size: 15px; }
+    .message { font-size: 15px; line-height: 1.8; }
+    .signature { font-size: 15px; }
+    .signature strong { font-size: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .stars,
-    .card,
-    .decoration {
-        animation: none;
-    }
+    .stars, .card { animation: none; }
 }
 </style>
 </head>
 
 <body>
-
 <div class="stars"></div>
+<canvas id="fireworks" aria-hidden="true"></canvas>
 
-<!-- Fireworks animation layer -->
-<canvas id="fireworks"></canvas>
-
-<!-- Decorations -->
-<div class="decoration d1">✨</div>
-<div class="decoration d2">🎆</div>
-<div class="decoration d3">⭐</div>
-<div class="decoration d4">🎇</div>
-
-<!-- Greeting Card -->
 <main class="card">
+    <div class="recipient" id="recipient"></div>
 
-    <div class="recipient" id="recipient">
-    </div>
+    <div class="intro">Wishing you a</div>
 
-    <div class="intro">
-        Wishing you a
-    </div>
+    <h1>Happy New Year!</h1>
 
-    <h1>
-        Happy New Year!
-    </h1>
-
-    <div class="year">
-        202<span>7</span>
-    </div>
+    <div class="year">202<span>7</span></div>
 
     <div class="message">
         May 2027 bring you good health, endless
         happiness, joyful moments and beautiful surprises.
-        <br>
     </div>
 
     <div class="signature">
@@ -344,386 +194,249 @@ h1 {
     <div class="footer">
         A little wish, specially for you! ❤️
     </div>
-
 </main>
 
 <script>
-
-// ======================================
-// 1. PERSONALIZED GREETING
-// ======================================
-
+// Personalized greeting
 const params = new URLSearchParams(window.location.search);
 const recipient = params.get("to");
-
 const recipientElement = document.getElementById("recipient");
 
 if (recipient && recipient.trim()) {
     recipientElement.textContent = "Dear " + recipient.trim() + "!";
     recipientElement.style.display = "block";
-} else {
-    recipientElement.style.display = "none";
 }
 
+// Fireworks engine
+(() => {
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
 
-// ======================================
-// 2. FIREWORKS ENGINE
-// ======================================
+    // If canvas is unsupported, the greeting still works normally.
+    if (!ctx) return;
 
-const canvas = document.getElementById("fireworks");
-const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    let rockets = [];
+    let animationFrame = null;
+    let nextFireworkTimer = null;
+    let activeFirework = false;
+    let pageIsVisible = !document.hidden;
 
-let width = 0;
-let height = 0;
-
-let particles = [];
-let rockets = [];
-
-const colors = [
-    "#FFD700",
-    "#FF4D8D",
-    "#00E5FF",
-    "#A78BFA",
-    "#7CFF6B",
-    "#FF7043",
-    "#FFFFFF",
-    "#FFB6C1"
-];
-
-const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-).matches;
-
-
-// Set canvas resolution
-
-function resizeCanvas() {
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    width = window.innerWidth;
-    height = window.innerHeight;
-
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-
-resizeCanvas();
-
-window.addEventListener("resize", resizeCanvas);
-
-
-// Random number generator
-
-function random(min, max) {
-    return Math.random() * (max - min) + min;
-}
-
-
-// ======================================
-// 3. CREATE FIREWORK BURST
-// ======================================
-
-function createFirework(x, y) {
-
-    const color = colors[
-        Math.floor(Math.random() * colors.length)
+    const colors = [
+        "#FFD700", "#FF4D8D", "#00E5FF", "#A78BFA",
+        "#7CFF6B", "#FF7043", "#FFFFFF", "#FFB6C1"
     ];
 
-    // Main explosion particles
+    const reduceMotion = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const particleCount = Math.floor(random(55, 95));
-
-    for (let i = 0; i < particleCount; i++) {
-
-        const angle = (Math.PI * 2 * i) / particleCount
-                    + random(-0.08, 0.08);
-
-        const speed = random(1.5, 5.5);
-
-        particles.push({
-
-            x: x,
-            y: y,
-
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-
-            radius: random(1.2, 3),
-
-            color: color,
-
-            alpha: 1,
-
-            decay: random(0.012, 0.025),
-
-            gravity: 0.035,
-
-            friction: 0.985
-        });
+    function random(min, max) {
+        return Math.random() * (max - min) + min;
     }
 
-    // Small golden glitter particles
+    function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
 
-    for (let i = 0; i < 20; i++) {
-
-        const angle = random(0, Math.PI * 2);
-        const speed = random(0.5, 3);
-
-        particles.push({
-
-            x: x,
-            y: y,
-
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-
-            radius: random(0.5, 1.5),
-
-            color: "#FFF2A6",
-
-            alpha: 1,
-
-            decay: random(0.02, 0.04),
-
-            gravity: 0.025,
-
-            friction: 0.98
-        });
+        canvas.width = Math.max(1, Math.round(width * dpr));
+        canvas.height = Math.max(1, Math.round(height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, width, height);
     }
 
-    // Limit particle count for performance
-
-    if (particles.length > 1800) {
-        particles.splice(0, particles.length - 1800);
+    function clearFireworks() {
+        particles = [];
+        rockets = [];
+        activeFirework = false;
+        ctx.clearRect(0, 0, width, height);
     }
-}
 
+    function createFirework(x, y) {
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const particleCount = 70;
 
-// ======================================
-// 4. ROCKET LAUNCH
-// ======================================
+        for (let i = 0; i < particleCount; i++) {
+            const angle = (Math.PI * 2 * i) / particleCount + random(-0.06, 0.06);
+            const speed = random(1.8, 5.2);
 
-function launchFirework(x, y) {
-
-    rockets.push({
-
-        x: x,
-        y: height + 5,
-
-        targetX: x,
-        targetY: y,
-
-        speed: random(5, 8),
-
-        color: colors[
-            Math.floor(Math.random() * colors.length)
-        ]
-    });
-}
-
-
-// ======================================
-// 5. ANIMATION LOOP
-// ======================================
-
-function animateFireworks() {
-
-    // Create fading trails
-
-    ctx.globalCompositeOperation = "destination-out";
-    ctx.fillStyle = "rgba(0, 0, 0, 0.18)";
-    ctx.fillRect(0, 0, width, height);
-
-    ctx.globalCompositeOperation = "lighter";
-
-    // Update rockets
-
-    for (let i = rockets.length - 1; i >= 0; i--) {
-
-        const rocket = rockets[i];
-
-        const dx = rocket.targetX - rocket.x;
-        const dy = rocket.targetY - rocket.y;
-
-        const distance = Math.sqrt(dx * dx + dy * dy);
-
-        if (distance < rocket.speed + 3) {
-
-            createFirework(rocket.targetX, rocket.targetY);
-
-            rockets.splice(i, 1);
-
-            continue;
+            particles.push({
+                x, y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                radius: random(1.3, 2.8),
+                color,
+                alpha: 1,
+                decay: random(0.014, 0.023),
+                gravity: 0.035,
+                friction: 0.985
+            });
         }
 
-        rocket.x += (dx / distance) * rocket.speed;
-        rocket.y += (dy / distance) * rocket.speed;
+        for (let i = 0; i < 14; i++) {
+            const angle = random(0, Math.PI * 2);
+            const speed = random(0.5, 2.5);
 
-        // Draw rocket
+            particles.push({
+                x, y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                radius: random(0.6, 1.3),
+                color: "#FFF2A6",
+                alpha: 1,
+                decay: random(0.025, 0.04),
+                gravity: 0.025,
+                friction: 0.98
+            });
+        }
+    }
 
-        ctx.beginPath();
+    function launchFirework(x, y, allowOverlap = false) {
+        if (!pageIsVisible) return;
+        // Automatic launches skip if a firework is already active;
+        // manual clicks pass allowOverlap = true so multiple can fire at once.
+        if (!allowOverlap && activeFirework) return;
 
-        ctx.arc(rocket.x, rocket.y, 2.5, 0, Math.PI * 2);
+        activeFirework = true;
+        rockets.push({
+            x,
+            y: height + 5,
+            targetX: x,
+            targetY: y,
+            speed: random(6, 8),
+            color: colors[Math.floor(Math.random() * colors.length)]
+        });
 
-        ctx.fillStyle = rocket.color;
+        startAnimation();
+    }
 
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = rocket.color;
+    function startAnimation() {
+        if (animationFrame === null && pageIsVisible) {
+            animationFrame = requestAnimationFrame(animateFireworks);
+        }
+    }
 
-        ctx.fill();
+    function animateFireworks() {
+        animationFrame = null;
 
+        if (!pageIsVisible) return;
+
+        // Clear the previous frame fully to avoid trails accumulating
+        // differently across desktop and mobile browsers.
+        ctx.clearRect(0, 0, width, height);
+        ctx.globalCompositeOperation = "lighter";
+
+        for (let i = rockets.length - 1; i >= 0; i--) {
+            const rocket = rockets[i];
+            const dx = rocket.targetX - rocket.x;
+            const dy = rocket.targetY - rocket.y;
+            const distance = Math.hypot(dx, dy);
+
+            if (distance <= rocket.speed + 3) {
+                createFirework(rocket.targetX, rocket.targetY);
+                rockets.splice(i, 1);
+                continue;
+            }
+
+            rocket.x += (dx / distance) * rocket.speed;
+            rocket.y += (dy / distance) * rocket.speed;
+
+            ctx.beginPath();
+            ctx.arc(rocket.x, rocket.y, 2.5, 0, Math.PI * 2);
+            ctx.fillStyle = rocket.color;
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = rocket.color;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += p.gravity;
+            p.vx *= p.friction;
+            p.vy *= p.friction;
+            p.alpha -= p.decay;
+
+            if (p.alpha <= 0) {
+                particles.splice(i, 1);
+                continue;
+            }
+
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.shadowBlur = 9;
+            ctx.shadowColor = p.color;
+            ctx.fill();
+        }
+
+        ctx.globalAlpha = 1;
         ctx.shadowBlur = 0;
-    }
+        ctx.globalCompositeOperation = "source-over";
 
-
-    // Update explosion particles
-
-    for (let i = particles.length - 1; i >= 0; i--) {
-
-        const p = particles[i];
-
-        p.x += p.vx;
-        p.y += p.vy;
-
-        p.vy += p.gravity;
-
-        p.vx *= p.friction;
-        p.vy *= p.friction;
-
-        p.alpha -= p.decay;
-
-        if (p.alpha <= 0) {
-
-            particles.splice(i, 1);
-
-            continue;
-        }
-
-        ctx.globalAlpha = Math.max(0, p.alpha);
-
-        ctx.beginPath();
-
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-
-        ctx.fillStyle = p.color;
-
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = p.color;
-
-        ctx.fill();
-    }
-
-    ctx.globalAlpha = 1;
-    ctx.shadowBlur = 0;
-    ctx.globalCompositeOperation = "source-over";
-
-    requestAnimationFrame(animateFireworks);
-}
-
-animateFireworks();
-
-
-// ======================================
-// 6. AUTOMATIC FIREWORKS EVERY 3 SECONDS
-// ======================================
-
-function automaticFirework() {
-
-    const x = random(width * 0.12, width * 0.88);
-
-    const y = random(height * 0.12, height * 0.65);
-
-    launchFirework(x, y);
-}
-
-if (!reduceMotion) {
-
-    // First fireworks shortly after page loads
-
-    setTimeout(() => {
-        automaticFirework();
-    }, 1000);
-
-    // Continue every 3 seconds
-
-    setInterval(() => {
-        automaticFirework();
-    }, 3000);
-}
-
-
-// ======================================
-// 7. FIREWORKS WHERE USER CLICKS / TAPS
-// ======================================
-
-document.addEventListener("pointerdown", function(event) {
-
-    const x = event.clientX;
-    const y = event.clientY;
-
-    // Immediate explosion at clicked position
-
-    createFirework(x, y);
-
-    // Additional smaller burst
-
-    setTimeout(() => {
-
-        createFirework(
-            x + random(-35, 35),
-            y + random(-35, 35)
-        );
-
-    }, 180);
-
-});
-
-
-// ======================================
-// 8. SHARE PERSONALIZED GREETING
-// ======================================
-
-async function shareWish() {
-
-    const url = window.location.href;
-
-    const shareData = {
-
-        title: "Happy New Year 2027!",
-
-        text: "Sending you warm New Year wishes! 🎉",
-
-        url: url
-    };
-
-    try {
-
-        if (navigator.share) {
-
-            await navigator.share(shareData);
-
+        if (rockets.length > 0 || particles.length > 0) {
+            animationFrame = requestAnimationFrame(animateFireworks);
         } else {
-
-            await navigator.clipboard.writeText(url);
-
-            alert("Greeting link copied! Share it with your friends.");
-
-        }
-
-    } catch (error) {
-
-        if (error.name !== "AbortError") {
-
-            alert("Unable to share. Please copy the page URL manually.");
-
+            // All active bursts are finished; allow the next automatic firework.
+            activeFirework = false;
+            scheduleNextFirework();
         }
     }
-}
 
+    function scheduleNextFirework(delay = 3000) {
+        clearTimeout(nextFireworkTimer);
+        if (reduceMotion || !pageIsVisible) return;
+
+        nextFireworkTimer = setTimeout(() => {
+            if (!pageIsVisible || activeFirework) return;
+
+            const x = random(width * 0.15, width * 0.85);
+            const y = random(height * 0.15, height * 0.62);
+            launchFirework(x, y, false);
+        }, delay);
+    }
+
+    // Start the first automatic firework after the page settles.
+    function startFireworks() {
+        if (!reduceMotion) scheduleNextFirework(1200);
+    }
+
+    // Click/tap immediately launches a firework at that position (overlapping allowed).
+    document.addEventListener("pointerdown", (event) => {
+        if (!pageIsVisible) return;
+        launchFirework(event.clientX, Math.max(70, event.clientY), true);
+    }, { passive: true });
+
+    // Browsers throttle timers and animation frames in background tabs.
+    // Clear the current sequence while hidden so nothing can pile up.
+    document.addEventListener("visibilitychange", () => {
+        pageIsVisible = !document.hidden;
+
+        if (!pageIsVisible) {
+            clearTimeout(nextFireworkTimer);
+            if (animationFrame !== null) {
+                cancelAnimationFrame(animationFrame);
+                animationFrame = null;
+            }
+            clearFireworks();
+        } else {
+            resizeCanvas();
+            startFireworks();
+        }
+    });
+
+    window.addEventListener("resize", () => {
+        resizeCanvas();
+    });
+
+    resizeCanvas();
+    startFireworks();
+})();
 </script>
-
 </body>
 </html>
