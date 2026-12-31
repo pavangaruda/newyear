@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027!</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    background:
+        radial-gradient(circle at 50% 40%, #38205e, #100b25 65%, #070515);
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 70% 20%, white, transparent),
+        radial-gradient(2px 2px at 40% 80%, white, transparent),
+        radial-gradient(2px 2px at 85% 70%, white, transparent),
+        radial-gradient(2px 2px at 15% 75%, white, transparent);
+    background-size: 250px 250px;
+    opacity: 0.7;
+    animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 0.9; }
+}
+
+.card {
+    position: relative;
+    z-index: 2;
+    width: min(90%, 520px);
+    padding: 55px 25px;
+    text-align: center;
+    border: 1px solid rgba(255, 215, 130, 0.5);
+    border-radius: 25px;
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 0 60px rgba(255, 190, 80, 0.12);
+    animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.emoji {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(30px, 7vw, 48px);
+    color: #ffd780;
+    margin-bottom: 12px;
+    text-shadow: 0 0 20px rgba(255, 190, 80, 0.5);
+}
+
+.name {
+    font-size: clamp(25px, 6vw, 38px);
+    color: #fff;
+    font-weight: 700;
+    margin: 20px 0;
+}
+
+.year {
+    font-size: 76px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    background: linear-gradient(90deg, #ffcf70, #fff4c7, #e9a63c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin: 10px 0 20px;
+}
+
+.message {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #e9e3f5;
+    margin-bottom: 30px;
+}
+
+.signature {
+    color: #ffd780;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+button {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ffdc91, #e9a63c);
+    color: #251330;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 20px rgba(255, 215, 130, 0.5);
+}
+
+.footer {
+    font-size: 11px;
+    color: #aaa0bd;
+    margin-top: 25px;
+}
+
+.firework {
+    position: fixed;
+    font-size: 30px;
+    animation: float 5s infinite ease-in-out;
+    pointer-events: none;
+}
+
+.f1 { top: 10%; left: 10%; }
+.f2 { top: 15%; right: 10%; animation-delay: 1s; }
+.f3 { bottom: 12%; left: 12%; animation-delay: 2s; }
+.f4 { bottom: 15%; right: 12%; animation-delay: 3s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-25px) rotate(15deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="firework f1">✨</div>
+<div class="firework f2">🎆</div>
+<div class="firework f3">⭐</div>
+<div class="firework f4">🎇</div>
+
+<div class="card">
+
+    <div class="emoji">🥂 ✨ 🎉</div>
+
+    <h1>Happy New Year!</h1>
+
+    <div class="name" id="recipient">
+        Dear Friend!
+    </div>
+
+    <div class="year">2027</div>
+
+    <div class="message">
+        May this New Year bring you endless
+        happiness, good health, beautiful
+        moments and countless reasons to smile.
+        <br><br>
+        May every day be filled with new hopes,
+        new opportunities and wonderful surprises!
+    </div>
+
+    <div class="signature">
+        With warm wishes ❤️
+        <br>
+        Pavan Garuda
+    </div>
+
+    <button onclick="shareWish()">
+        💌 Share the Happiness
+    </button>
+
+    <div class="footer">
+        A little wish, specially for you!
+    </div>
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const recipient = params.get("to");
+
+const nameElement = document.getElementById("recipient");
+
+if (recipient && recipient.trim()) {
+    nameElement.textContent = "Dear " + recipient.trim() + "!";
+} else {
+    nameElement.textContent = "Dear Friend!";
+}
+
+function shareWish() {
+    const url = window.location.href;
+
+    if (navigator.share) {
+        navigator.share({
+            title: "Happy New Year 2027!",
+            text: "Sending you warm New Year wishes!",
+            url: url
+        }).catch(() => {});
+    } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url)
+            .then(() => alert("Your greeting link is copied!"))
+            .catch(() => alert("Unable to copy the link."));
+    } else {
+        prompt("Copy your greeting link:", url);
+    }
+}
+</script>
+
+</body>
+</html>
