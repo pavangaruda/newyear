@@ -112,6 +112,7 @@ body {
 /* Personalized recipient */
 
 .recipient {
+    display: none;
     font-family: 'Nunito Sans', sans-serif;
     font-size: clamp(19px, 4vw, 26px);
     font-weight: 800;
@@ -184,31 +185,6 @@ h1 {
 .signature strong {
     font-size: 20px;
     font-weight: 600;
-}
-
-/* Share button */
-
-.share-button {
-    display: inline-block;
-    border: 1px solid rgba(255,255,255,0.3);
-    padding: 13px 28px;
-    border-radius: 30px;
-
-    background: rgba(255,255,255,0.12);
-    color: white;
-
-    font-family: 'Nunito Sans', sans-serif;
-    font-weight: 800;
-    font-size: 15px;
-
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.share-button:hover {
-    background: rgba(255,255,255,0.23);
-    transform: translateY(-3px);
-    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
 }
 
 /* Footer */
@@ -340,7 +316,6 @@ h1 {
 <main class="card">
 
     <div class="recipient" id="recipient">
-        Dear Friend!
     </div>
 
     <div class="intro">
@@ -363,7 +338,7 @@ h1 {
 
     <div class="signature">
         With love,<br>
-        <strong>Samyuktha, Vihaan, Yamini &amp; Pavan</strong>
+        <strong>Samyuktha, Vihaan, Yamin &amp; Pavan</strong>
     </div>
 
     <div class="footer">
@@ -385,8 +360,9 @@ const recipientElement = document.getElementById("recipient");
 
 if (recipient && recipient.trim()) {
     recipientElement.textContent = "Dear " + recipient.trim() + "!";
+    recipientElement.style.display = "block";
 } else {
-    recipientElement.textContent = "Dear Friend!";
+    recipientElement.style.display = "none";
 }
 
 
@@ -417,6 +393,7 @@ const colors = [
 const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
 ).matches;
+
 
 // Set canvas resolution
 
@@ -517,7 +494,7 @@ function createFirework(x, y) {
         });
     }
 
-    // Keep particle count under control
+    // Limit particle count for performance
 
     if (particles.length > 1800) {
         particles.splice(0, particles.length - 1800);
@@ -554,7 +531,7 @@ function launchFirework(x, y) {
 
 function animateFireworks() {
 
-    // Slight transparency creates glowing trails
+    // Create fading trails
 
     ctx.globalCompositeOperation = "destination-out";
     ctx.fillStyle = "rgba(0, 0, 0, 0.18)";
@@ -687,11 +664,11 @@ document.addEventListener("pointerdown", function(event) {
     const x = event.clientX;
     const y = event.clientY;
 
-    // Explode at the exact clicked position
+    // Immediate explosion at clicked position
 
     createFirework(x, y);
 
-    // Additional smaller burst for a richer effect
+    // Additional smaller burst
 
     setTimeout(() => {
 
