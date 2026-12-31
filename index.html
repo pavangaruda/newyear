@@ -4,7 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Happy New Year 2027!</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -18,16 +24,31 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
-    font-family: 'Segoe UI', sans-serif;
+    padding: 25px 15px;
+    overflow-x: hidden;
+    font-family: 'Nunito Sans', sans-serif;
     color: white;
+
     background:
-        radial-gradient(circle at 50% 40%, #38205e, #100b25 65%, #070515);
+        radial-gradient(
+            ellipse at 50% 100%,
+            #74418f 0%,
+            transparent 48%
+        ),
+        linear-gradient(
+            145deg,
+            #2858A0 0%,
+            #292D73 55%,
+            #211B50 100%
+        );
 }
+
+/* Background stars */
 
 .stars {
     position: fixed;
     inset: 0;
+    pointer-events: none;
     background-image:
         radial-gradient(2px 2px at 20% 30%, white, transparent),
         radial-gradient(2px 2px at 70% 20%, white, transparent),
@@ -35,122 +56,248 @@ body {
         radial-gradient(2px 2px at 85% 70%, white, transparent),
         radial-gradient(2px 2px at 15% 75%, white, transparent);
     background-size: 250px 250px;
-    opacity: 0.7;
+    opacity: 0.35;
     animation: twinkle 4s infinite alternate;
 }
 
 @keyframes twinkle {
-    from { opacity: 0.3; }
-    to { opacity: 0.9; }
+    from { opacity: 0.2; }
+    to { opacity: 0.5; }
 }
+
+/* Main greeting */
 
 .card {
     position: relative;
     z-index: 2;
-    width: min(90%, 520px);
-    padding: 55px 25px;
+    width: min(100%, 650px);
+    padding: 55px 35px;
     text-align: center;
-    border: 1px solid rgba(255, 215, 130, 0.5);
-    border-radius: 25px;
-    background: rgba(255,255,255,0.07);
-    backdrop-filter: blur(14px);
-    box-shadow: 0 0 60px rgba(255, 190, 80, 0.12);
     animation: appear 1.2s ease;
 }
 
 @keyframes appear {
     from {
         opacity: 0;
-        transform: translateY(25px) scale(0.95);
+        transform: translateY(20px);
     }
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
     }
 }
 
-.emoji {
-    font-size: 48px;
-    margin-bottom: 15px;
+.intro {
+    font-size: 17px;
+    font-weight: 800;
+    color: #F0F2FF;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
 }
+
+/* Personalized recipient */
+
+.recipient {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: clamp(19px, 4vw, 26px);
+    font-weight: 800;
+    color: #FFFFFF;
+    margin-bottom: 12px;
+}
+
+/* Main heading */
 
 h1 {
-    font-size: clamp(30px, 7vw, 48px);
-    color: #ffd780;
-    margin-bottom: 12px;
-    text-shadow: 0 0 20px rgba(255, 190, 80, 0.5);
-}
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(38px, 8vw, 68px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -1px;
 
-.name {
-    font-size: clamp(25px, 6vw, 38px);
-    color: #fff;
-    font-weight: 700;
-    margin: 20px 0;
-}
+    background: linear-gradient(
+        90deg,
+        #FFD34F,
+        #FFAD86,
+        #EF83C4
+    );
 
-.year {
-    font-size: 76px;
-    font-weight: 900;
-    letter-spacing: 5px;
-    background: linear-gradient(90deg, #ffcf70, #fff4c7, #e9a63c);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    margin: 10px 0 20px;
+
+    margin-bottom: 12px;
 }
+
+/* Year */
+
+.year {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(65px, 12vw, 88px);
+    font-weight: 700;
+    letter-spacing: 3px;
+    line-height: 1.1;
+    margin: 12px 0 22px;
+    color: #E8F1FF;
+}
+
+.year span {
+    color: #FFD34F;
+    text-shadow: 0 0 18px rgba(255, 211, 79, 0.4);
+}
+
+/* Greeting message */
 
 .message {
+    font-family: 'Nunito Sans', sans-serif;
     font-size: 17px;
-    line-height: 1.8;
-    color: #e9e3f5;
-    margin-bottom: 30px;
+    font-weight: 600;
+    line-height: 1.9;
+    color: #F0EDFF;
+    max-width: 480px;
+    margin: 0 auto 30px;
 }
+
+/* Family signature */
 
 .signature {
-    color: #ffd780;
-    font-size: 16px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 17px;
+    color: #FFD780;
+    line-height: 1.9;
     margin-bottom: 30px;
 }
 
-button {
-    border: none;
-    padding: 13px 25px;
-    border-radius: 30px;
-    background: linear-gradient(135deg, #ffdc91, #e9a63c);
-    color: #251330;
-    font-weight: 700;
-    font-size: 15px;
-    cursor: pointer;
-    transition: 0.3s;
+.signature strong {
+    font-size: 20px;
+    font-weight: 600;
 }
 
-button:hover {
-    transform: scale(1.06);
-    box-shadow: 0 0 20px rgba(255, 215, 130, 0.5);
+/* Share button */
+
+.share-button {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 13px 28px;
+    border-radius: 30px;
+
+    background: rgba(255,255,255,0.12);
+    color: white;
+
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
+
+.share-button:hover {
+    background: rgba(255,255,255,0.23);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+/* Footer */
 
 .footer {
-    font-size: 11px;
-    color: #aaa0bd;
+    font-size: 12px;
+    color: #D0CBE8;
     margin-top: 25px;
+    letter-spacing: 0.3px;
 }
 
-.firework {
+/* Floating decorative elements */
+
+.decoration {
     position: fixed;
-    font-size: 30px;
-    animation: float 5s infinite ease-in-out;
+    font-size: 28px;
     pointer-events: none;
+    animation: float 5s infinite ease-in-out;
+    opacity: 0.8;
 }
 
-.f1 { top: 10%; left: 10%; }
-.f2 { top: 15%; right: 10%; animation-delay: 1s; }
-.f3 { bottom: 12%; left: 12%; animation-delay: 2s; }
-.f4 { bottom: 15%; right: 12%; animation-delay: 3s; }
+.d1 {
+    top: 12%;
+    left: 10%;
+}
+
+.d2 {
+    top: 15%;
+    right: 10%;
+    animation-delay: 1s;
+}
+
+.d3 {
+    bottom: 12%;
+    left: 12%;
+    animation-delay: 2s;
+}
+
+.d4 {
+    bottom: 15%;
+    right: 12%;
+    animation-delay: 3s;
+}
 
 @keyframes float {
-    0%, 100% { transform: translateY(0) rotate(0); }
-    50% { transform: translateY(-25px) rotate(15deg); }
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+    50% {
+        transform: translateY(-20px) rotate(12deg);
+    }
 }
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+
+    .card {
+        padding: 40px 15px;
+    }
+
+    .intro {
+        font-size: 15px;
+    }
+
+    .message {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .signature {
+        font-size: 15px;
+    }
+
+    .signature strong {
+        font-size: 18px;
+    }
+
+    .decoration {
+        font-size: 20px;
+    }
+
+    .d1 {
+        top: 5%;
+        left: 5%;
+    }
+
+    .d2 {
+        top: 6%;
+        right: 5%;
+    }
+
+    .d3 {
+        bottom: 5%;
+        left: 5%;
+    }
+
+    .d4 {
+        bottom: 5%;
+        right: 5%;
+    }
+}
+
 </style>
 </head>
 
@@ -158,77 +305,99 @@ button:hover {
 
 <div class="stars"></div>
 
-<div class="firework f1">✨</div>
-<div class="firework f2">🎆</div>
-<div class="firework f3">⭐</div>
-<div class="firework f4">🎇</div>
+<!-- Decorations -->
+<div class="decoration d1">✨</div>
+<div class="decoration d2">🎆</div>
+<div class="decoration d3">⭐</div>
+<div class="decoration d4">🎇</div>
 
-<div class="card">
+<!-- Greeting Card -->
+<main class="card">
 
-    <div class="emoji">🥂 ✨ 🎉</div>
+    <div class="intro">
+        Wishing you a
+    </div>
 
-    <h1>Happy New Year!</h1>
-
-    <div class="name" id="recipient">
+    <div class="recipient" id="recipient">
         Dear Friend!
     </div>
 
-    <div class="year">2027</div>
+    <h1>
+        Happy New Year!
+    </h1>
+
+    <div class="year">
+        202<span>7</span>
+    </div>
 
     <div class="message">
-        May this New Year bring you endless
-        happiness, good health, beautiful
-        moments and countless reasons to smile.
+        May 2027 bring you good health, endless
+        happiness, joyful moments and beautiful surprises.
+
         <br><br>
-        May every day be filled with new hopes,
-        new opportunities and wonderful surprises!
+
+        Here's to more laughter, more togetherness
+        and many wonderful memories along the way!
     </div>
 
     <div class="signature">
-        With warm wishes ❤️
-        <br>
-        Pavan Garuda
+        With love,<br>
+        <strong>Samyuktha, Vihaan, Yamin &amp; Pavan</strong>
     </div>
 
-    <button onclick="shareWish()">
+    <button class="share-button" onclick="shareWish()">
         💌 Share the Happiness
     </button>
 
     <div class="footer">
-        A little wish, specially for you!
+        A little wish, specially for you! ❤️
     </div>
 
-</div>
+</main>
 
 <script>
+
+// Read recipient name from URL
 const params = new URLSearchParams(window.location.search);
+
 const recipient = params.get("to");
 
-const nameElement = document.getElementById("recipient");
+const recipientElement = document.getElementById("recipient");
 
+// Personalize greeting
 if (recipient && recipient.trim()) {
-    nameElement.textContent = "Dear " + recipient.trim() + "!";
+    recipientElement.textContent = "Dear " + recipient.trim() + "!";
 } else {
-    nameElement.textContent = "Dear Friend!";
+    recipientElement.textContent = "Dear Friend!";
 }
 
-function shareWish() {
+// Share personalized greeting
+async function shareWish() {
+
     const url = window.location.href;
 
-    if (navigator.share) {
-        navigator.share({
-            title: "Happy New Year 2027!",
-            text: "Sending you warm New Year wishes!",
-            url: url
-        }).catch(() => {});
-    } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(url)
-            .then(() => alert("Your greeting link is copied!"))
-            .catch(() => alert("Unable to copy the link."));
-    } else {
-        prompt("Copy your greeting link:", url);
+    const shareData = {
+        title: "Happy New Year 2027!",
+        text: "Sending you warm New Year wishes! 🎉",
+        url: url
+    };
+
+    try {
+
+        if (navigator.share) {
+            await navigator.share(shareData);
+        } else {
+            await navigator.clipboard.writeText(url);
+            alert("Greeting link copied! Share it with your friends.");
+        }
+
+    } catch (error) {
+        if (error.name !== "AbortError") {
+            alert("Unable to share. Please copy the page URL manually.");
+        }
     }
 }
+
 </script>
 
 </body>
